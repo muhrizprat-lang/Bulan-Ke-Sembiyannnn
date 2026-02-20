@@ -14,7 +14,7 @@
     <style>\
         /* CSS - Desain Tampilan */\
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap');\
-\
+
         body \{\
             margin: 0;\
             padding: 0;\
@@ -27,7 +27,7 @@
             align-items: center;\
             color: #fff;\
         \}\
-\
+
         .container \{\
             background: rgba(255, 255, 255, 0.2);\
             backdrop-filter: blur(10px);\
@@ -41,7 +41,7 @@
             position: relative;\
             border: 1px solid rgba(255,255,255,0.3);\
         \}\
-\
+
         h1 \{\
             font-family: 'Great Vibes', cursive;\
             font-size: 3.5rem;\
@@ -49,7 +49,7 @@
             color: #fff;\
             text-shadow: 2px 2px 4px rgba(0,0,0,0.2);\
         \}\
-\
+
         .photo-frame \{\
             width: 150px;\
             height: 150px;\
@@ -61,27 +61,27 @@
             background-color: #eee;\
             position: relative;\
         \}\
-\
+
         .photo-frame img \{\
             width: 100%;\
             height: 100%;\
             object-fit: cover;\
         \}\
-\
+
         .message \{\
             font-size: 1.1rem;\
             line-height: 1.6;\
             margin: 20px 0;\
             font-weight: 300;\
         \}\
-\
+        
         .countdown \{\
             display: flex;\
             justify-content: center;\
             gap: 15px;\
             margin-top: 30px;\
         \}\
-\
+
         .time-box \{\
             background: rgba(255, 255, 255, 0.9);\
             color: #ff6b81;\
@@ -91,14 +91,14 @@
             font-weight: bold;\
             font-size: 1.2rem;\
         \}\
-\
+
         .time-label \{\
             font-size: 0.7rem;\
             color: #555;\
             display: block;\
             margin-top: 5px;\
         \}\
-\
+
         /* Animasi Hati Jatuh */\
         .heart \{\
             position: absolute;\
@@ -108,11 +108,11 @@
             animation: fall linear infinite;\
             z-index: 1;\
         \}\
-\
+
         @keyframes fall \{\
             to \{ transform: translateY(100vh) rotate(360deg); opacity: 0; \}\
         \}\
-\
+
         /* Responsif untuk HP */\
         @media (max-width: 600px) \{\
             h1 \{ font-size: 2.5rem; \}\
@@ -122,23 +122,23 @@
     </style>\
 </head>\
 <body>\
-\
+
     <!-- Kontainer Utama -->\
     <div class="container">\
         <h1>Selamat 9 Bulan Kitten Sayanggg</h1>\
-        \
+        
         <!-- Bagian Foto -->\
         <div class="photo-frame">\
             <!-- Ganti link di bawah ini dengan foto kalian (misalnya 'kita.jpg' atau link internet) -->\
             <img src="WhatsApp Image 2025-11-26 at 06.31.33.jpeg">\
         </div>\
-\
+
         <div class="message">\
             <p>Kitten Sayanggg,</p>\
             <p>Terima kasih sudah sampai titik ini, beberapa bulan ke depan akan menjadi satu tahun pertama kita. Aku harap kita bisa terus tumbuh dan juga berpegangan tangan yaaa apapun itu situasinya kita harus terus bareng-bareng!</p>\
             <p><i>\'94Yeayyyyyy itu aja dari aku sekali lagi selamat bulan ke sembilannnn\'94</I></p>\
         </div>\
-\
+
         <!-- Timer Hitung Mundur -->\
         <div class="countdown">\
             <div class="time-box"><span id="days">0</span><span class="time-label">Hari</span></div>\
@@ -147,61 +147,61 @@
             <div class="time-box"><span id="seconds">0</span><span class="time-label">Detik</span></div>\
         </div>\
     </div>\
-\
+
     <script>\
         // --- KONFIGURASI ---\
         \
         // 1. Tanggal Anniversary (Ganti tanggal ini)\
         // Format: Bulan Tanggal, Tahun Jam:Menit:Detik\
-        const anniversaryDate = new Date(\'93February 20, 2025 00:00:00").getTime();\
-\
+        const anniversaryDate = new Date(\"February 20, 2025 00:00:00").getTime();\
+
         // 2. Fungsi Timer\
         const timer = setInterval(function() \{\
             const now = new Date().getTime();\
             const distance = anniversaryDate - now;\
-\
+
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));\
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));\
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));\
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);\
-\
+
             document.getElementById("days").innerText = days;\
             document.getElementById("hours").innerText = hours;\
             document.getElementById("minutes").innerText = minutes;\
             document.getElementById("seconds").innerText = seconds;\
-\
+
             if (distance < 0) \{\
                 clearInterval(timer);\
                 document.querySelector(".countdown").innerHTML = "<h2>Selamat Anniversary!</h2>";\
             \}\
         \}, 1000);\
-\
+
         // 3. Fungsi Membuat Hati Jatuh\
         function createHeart() \{\
             const heart = document.createElement('div');\
             heart.classList.add('heart');\
             heart.innerHTML = '\uc0\u10084 \u65039 ';\
-            \
+            
             // Posisi acak\
             heart.style.left = Math.random() * 100 + 'vw';\
-            \
+            
             // Durasi animasi acak (3-6 detik)\
             heart.style.animationDuration = Math.random() * 3 + 3 + 's';\
-            \
+            
             // Ukuran acak\
             heart.style.fontSize = Math.random() * 20 + 10 + 'px';\
-            \
+            
             document.body.appendChild(heart);\
-\
+
             // Hapus hati setelah animasi selesai agar browser tidak lemot\
             setTimeout(() => \{\
                 heart.remove();\
             \}, 6000);\
         \}\
-\
+
         // Buat hati baru setiap 300ms\
         setInterval(createHeart, 300);\
-\
+
     </script>\
 </body>\
 </html>}
